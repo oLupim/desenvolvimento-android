@@ -10,6 +10,9 @@ import androidx.recyclerview.widget.RecyclerView
 import br.com.ulbra.meusfilmes.R
 import br.com.ulbra.meusfilmes.ui.adapters.FilmeAdapter
 import br.com.ulbra.meusfilmes.ui.viewmodel.FilmeViewModel
+import android.view.View
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 
 
 class MainActivity : AppCompatActivity() {
@@ -49,13 +52,31 @@ class MainActivity : AppCompatActivity() {
         }
 
         buttonExcluirTodos.setOnClickListener {
-            filmeViewModel.excluirTodos()
+            AlertDialog.Builder(this)
+                .setTitle("Limpar coleção")
+                .setMessage("Deseja remover todos os filmes cadastrados?")
+                .setPositiveButton("Sim") { _, _ ->
+                    filmeViewModel.excluirTodos()
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
         }
     }
 
     private fun initViewModel() {
+        val textListaVazia = findViewById<TextView>(R.id.textListaVazia)
+        val recyclerFilmes = findViewById<RecyclerView>(R.id.recyclerFilmes)
+
         filmeViewModel.todosFilmes.observe(this) { filmes ->
             filmeAdapter.submitList(filmes)
+
+            if (filmes.isEmpty()) {
+                textListaVazia.visibility = View.VISIBLE
+                recyclerFilmes.visibility = View.GONE
+            } else {
+                textListaVazia.visibility = View.GONE
+                recyclerFilmes.visibility = View.VISIBLE
+            }
         }
     }
 }

@@ -31,20 +31,30 @@ class CadastroFilmeActivity : AppCompatActivity() {
             val anoTexto = editAno.text.toString()
             val sinopse = editSinopse.text.toString()
 
-            if (
-                titulo.isBlank() ||
-                diretor.isBlank() ||
-                anoTexto.isBlank() ||
-                sinopse.isBlank()
-            ) {
-                Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show()
+            if (titulo.isBlank()) {
+                editTitulo.error = "Informe o título do filme"
+                return@setOnClickListener
+            }
+
+            if (diretor.isBlank()) {
+                editDiretor.error = "Informe o diretor"
+                return@setOnClickListener
+            }
+
+            if (anoTexto.isBlank()) {
+                editAno.error = "Informe o ano de lançamento"
                 return@setOnClickListener
             }
 
             val anoLancamento = anoTexto.toIntOrNull()
 
             if (anoLancamento == null) {
-                Toast.makeText(this, "Informe um ano válido", Toast.LENGTH_SHORT).show()
+                editAno.error = "Informe um ano válido"
+                return@setOnClickListener
+            }
+
+            if (sinopse.isBlank()) {
+                editSinopse.error = "Informe a sinopse"
                 return@setOnClickListener
             }
 
